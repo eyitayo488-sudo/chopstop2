@@ -1,0 +1,219 @@
+/* ============================================= */
+/* FILE: assets/css/navbar.css */
+/* PURPOSE: Styles for the navigation bar
+/* This is the main CSS file for the navbar used across all pages
+/* Contains: navbar layout, logo gradient, nav links with animated underline,
+/* icons, cart badge, and responsive mobile styles
+/* ============================================= */
+
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #fff8f4;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ========== NAVBAR - FULL WIDTH ========== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: rgba(255, 248, 244, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(225, 191, 181, 0.3);
+    z-index: 1000;
+    padding: 16px 0;
+}
+
+.navbar-inner {
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* ========== LOGO - PREMIUM GRADIENT ========== */
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #872900 0%, #ff6b35 50%, #872900 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.02);
+}
+
+/* ========== NAV LINKS - WITH ANIMATED UNDERLINE ========== */
+.nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4a3b32;
+    font-weight: 500;
+    font-size: 18px;
+    transition: all 0.2s ease;
+    position: relative;
+    padding: 8px 0;
+}
+
+/* Animated underline effect on hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2.5px;
+    background: linear-gradient(90deg, #872900, #ff6b35);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #872900;
+    font-weight: 700;
+}
+
+/* ========== NAV ICONS ========== */
+.nav-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-icons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.2s ease;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.nav-icons button span {
+    color: #872900;
+    font-size: 26px;
+    transition: all 0.2s ease;
+}
+
+.nav-icons button:hover {
+    background: rgba(135, 41, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.nav-icons button:hover span {
+    color: #ff6b35;
+    transform: scale(1.05);
+}
+
+/* ========== CART BADGE ========== */
+.cart-count {
+    background: #ff6b35;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 50%;
+    padding: 2px 5px;
+    position: absolute;
+    top: 0px;
+    right: -2px;
+    min-width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    line-height: 1;
+}
+
+/* ========== MAIN CONTENT OFFSET - PUSHES CONTENT BELOW FIXED NAVBAR ========== */
+main {
+    margin-top: 150px !important;
+}
+
+/* ========== MOBILE RESPONSIVE ========== */
+@media (max-width: 900px) {
+    .navbar-inner {
+        flex-direction: column;
+        gap: 12px;
+        padding: 0 16px;
+    }
+    .nav-links {
+        gap: 24px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-links a {
+        font-size: 15px;
+    }
+    .nav-icons {
+        gap: 16px;
+    }
+    .nav-icons button span {
+        font-size: 22px;
+    }
+    /* Mobile body spacing */
+    main {
+        margin-top: 150px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .logo {
+        font-size: 24px;
+    }
+    .nav-links {
+        gap: 16px;
+    }
+    .nav-links a {
+        font-size: 13px;
+    }
+    .nav-icons button span {
+        font-size: 20px;
+    }
+    .cart-count {
+        font-size: 9px;
+        min-width: 14px;
+        height: 14px;
+        top: -2px;
+        right: -4px;
+    }
+    /* Mobile body spacing */
+    main {
+        margin-top: 170px !important;
+    }
+}
